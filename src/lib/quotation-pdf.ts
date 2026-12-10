@@ -1,6 +1,7 @@
 // Builds an A4 quotation PDF in the browser with pdf-lib, styled like the invoice PDF the edge functions send.
 import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from "pdf-lib";
 import type { Quotation, QuotationItem, Tenant } from "@/lib/types";
+import logoUrl from "@/assets/brand-logo.png";
 
 const BLUE = rgb(0.11, 0.27, 0.52);
 const INK = rgb(0.06, 0.11, 0.24);
@@ -9,6 +10,11 @@ const RULE = rgb(0.9, 0.91, 0.94);
 const TINT = rgb(0.96, 0.97, 0.98);
 const WHITE = rgb(1, 1, 1);
 const PALE = rgb(0.85, 0.9, 0.97);
+const ORANGE = rgb(0.953, 0.431, 0.169);
+const GREEN = rgb(0.459, 0.686, 0.282);
+
+let logoBytes: Promise<ArrayBuffer> | null = null;
+const loadLogo = () => (logoBytes ??= fetch(logoUrl).then((r) => r.arrayBuffer()));
 
 const W = 595.28;
 const H = 841.89;
@@ -82,12 +88,16 @@ export async function buildQuotationPdf(tenant: Tenant, q: Quotation): Promise<U
     return withTable ? tableHeader(top - 30) : top - 30;
   };
 
-  // Header band
-  page.drawRectangle({ x: 0, y: H - 96, width: W, height: 96, color: BLUE });
-  text(tenant.name, M, H - 52, 20, bold, WHITE);
+  // Header: logo on white, document title on the right, brand colour strip underneath
+  const logo = await pdf.embedPng(await loadLogo());
+  const logoH = 52;
+  const logoW = (logo.width / logo.height) * logoH;
+  page.drawImage(logo, { x: M, y: H - 28 - logoH, width: logoW, height: logoH });
+  right("QUOTATION", R, H - 62, 24, bold, BLUE);
   const addr = [tenant.address, tenant.phone].filter(Boolean).join("  |  ");
-  if (addr) text(addr, M, H - 72, 8.5, regular, PALE);
-  right("QUOTATION", R, H - 54, 24, bold, WHITE);
+  if (addr) right(addr, R, H - 78, 8.5, regular, MUTED);
+  const third = (R - M) / 3;
+  [ORANGE, BLUE, GREEN].forEach((c, i) => page.drawRectangle({ x: M + i * third, y: H - 98, width: third, height: 3, color: c }));
 
   // Prepared for (left) and meta (right)
   let y = H - 130;

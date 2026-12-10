@@ -36,6 +36,10 @@ npm run dev
 - **Edge functions**: deployed with the Supabase MCP/CLI. Secrets: `WA_ACCESS_TOKEN` (Meta system-user token), `RESEND_API_KEY`, `RESEND_FROM`, `CW_CRON_SECRET`.
 - **Cron**: see `supabase/migrations/*_cw_cron.sql`.
 
+## Branding
+
+The transparent logo lives in `public/brand-logo.png` (served at https://assortedcoworking-erp.vercel.app/brand-logo.png for emails), `src/assets/brand-logo.png` (quotation PDF) and `supabase/functions/_shared/brand-logo.ts` (base64, for invoice PDFs). Replace all three together if the logo changes.
+
 ## Secrets
 
 Never commit keys. The anon/publishable key is public by design; everything sensitive lives in Supabase edge function secrets.
