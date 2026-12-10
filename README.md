@@ -38,7 +38,7 @@ npm run dev
 
 ## Branding
 
-The transparent logo lives in `public/brand-logo.png` (served at https://assortedcoworking-erp.vercel.app/brand-logo.png for emails), `src/assets/brand-logo.png` (quotation PDF) and `supabase/functions/_shared/brand-logo.ts` (base64, for invoice PDFs). Replace all three together if the logo changes.
+The transparent logo lives in `public/brand-logo.png` (served at https://assortedcoworking-erp.vercel.app/brand-logo.png for emails), `src/assets/brand-logo.png` (quotation PDF) and `supabase/functions/_shared/brand-logo.ts` (smaller 360px base64 copy, for invoice PDFs; if it ever fails to load, the invoice falls back to the company name in text). Replace all three together if the logo changes.
 
 ## Secrets
 

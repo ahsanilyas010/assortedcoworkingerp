@@ -25,6 +25,7 @@ create table if not exists public.cw_quotations (
 );
 
 create index if not exists cw_quotations_tenant_created_idx on public.cw_quotations (tenant_id, created_at desc);
+create index if not exists cw_quotations_member_idx on public.cw_quotations (member_id);
 
 create or replace function public.cw_assign_quote_no()
 returns trigger language plpgsql set search_path = '' as $$
