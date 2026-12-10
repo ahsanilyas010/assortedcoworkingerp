@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { ChevronRight, MessageSquare, Settings, Play, ExternalLink, LogOut } from "lucide-react";
+import { ChevronRight, MessageSquare, Settings, Play, ExternalLink, LogOut, FileSignature } from "lucide-react";
 import { callFn } from "@/lib/functions";
 import { useAuth } from "@/context/AuthContext";
 import { useTenant } from "@/context/TenantContext";
@@ -37,6 +37,7 @@ export default function More() {
   return (
     <div className="space-y-3">
       <h1 className="text-2xl font-black">More</h1>
+      <Row to="/more/quotations" icon={FileSignature} label="Quotations" sub="Create price quotes and download them as PDF" />
       <Row to="/more/messages" icon={MessageSquare} label="Message log" sub="WhatsApp and email sends" />
       <Row to="/more/settings" icon={Settings} label="Settings" sub="Pricing, bank details, billing day" />
       <Card className="p-4 rounded-2xl space-y-2">

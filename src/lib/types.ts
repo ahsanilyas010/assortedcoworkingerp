@@ -140,3 +140,34 @@ export interface DashboardMetrics {
   collected_this_month: number;
   expenses_this_month: number;
 }
+
+export type QuotationStatus = "draft" | "sent" | "accepted" | "declined" | "expired";
+
+export interface QuotationItem {
+  description: string;
+  detail?: string;
+  qty: number;
+  unit_price: number;
+}
+
+export interface Quotation {
+  id: string;
+  tenant_id: string;
+  quote_no: string;
+  client_name: string;
+  client_company: string | null;
+  client_phone: string | null;
+  client_email: string | null;
+  client_address: string | null;
+  issue_date: string;
+  valid_until: string;
+  items: QuotationItem[];
+  discount: number;
+  deposit: number;
+  total: number;
+  notes: string | null;
+  terms: string | null;
+  status: QuotationStatus;
+  member_id: string | null;
+  created_at: string;
+}

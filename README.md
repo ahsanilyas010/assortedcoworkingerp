@@ -6,6 +6,7 @@ Owner-facing progressive web app (installable on a phone) plus the Supabase back
 
 - **Induction form → ERP**: the website form posts to the `cw-onboarding-submit` edge function, which creates a member (`pending_payment`) and a signup invoice (first month + refundable deposit), then notifies the member (WhatsApp + email) and the owner.
 - **PWA** (`src/`): dashboard (occupancy, MRR, outstanding, collected), members, invoices, payments with receipt upload, expenses, message log, settings (pricing, bank details, billing day).
+- **Quotations** (More → Quotations): price quotes for prospects built from the rate card (or custom lines), with discount, refundable deposit, validity date, notes and terms. Saved in `cw_quotations` (numbered `QT-1001`…) and downloaded as an A4 PDF generated in the browser with pdf-lib; a WhatsApp button opens a chat with the client.
 - **Monthly billing**: on the 28th, `cw-monthly-billing` creates next month's invoice for every active member and sends it by WhatsApp template + email (pg_cron → pg_net → edge function).
 
 ## Stack
