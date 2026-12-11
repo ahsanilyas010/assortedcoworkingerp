@@ -1,5 +1,6 @@
 // Builds a one-page A4 PDF invoice with pdf-lib (pure JS, runs in Deno edge functions and Node).
 import { PDFDocument, StandardFonts, rgb, type PDFFont } from "npm:pdf-lib@1.17.1";
+import { brandLogoBytes } from "./brand-logo.ts";
 
 export interface InvoicePdfInput {
   tenant: {
@@ -42,9 +43,11 @@ const INK = rgb(0.06, 0.11, 0.24);
 const MUTED = rgb(0.36, 0.4, 0.46);
 const RULE = rgb(0.9, 0.91, 0.94);
 const TINT = rgb(0.96, 0.97, 0.98);
+const ORANGE = rgb(0.953, 0.431, 0.169);
+const GREEN = rgb(0.459, 0.686, 0.282);
 
 // Standard PDF fonts only cover Latin-1 plus a few punctuation marks; anything else would throw.
-const clean = (s: unknown) => String(s ?? "").replace(/[^\x20-\x7E -ÿ–—‘’“”•]/g, "?");
+const clean = (s: unknown) => String(s ?? "").replace(/[^\x20-\x7E\xA0-\xFF\u2013\u2014\u2018\u2019\u201C\u201D\u2022]/g, "?");
 const money = (n: number | string) => "Rs " + Math.round(Number(n)).toLocaleString("en-US");
 const day = (iso?: string | null) =>
   iso ? new Date(iso.slice(0, 10) + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }) : "";
@@ -102,12 +105,21 @@ export async function buildInvoicePdf(input: InvoicePdfInput): Promise<Uint8Arra
   const right = (s: string, xr: number, y: number, size = 10, font = regular, color = INK) =>
     page.drawText(clean(s), { x: xr - font.widthOfTextAtSize(clean(s), size), y, size, font, color });
 
-  // Header band
-  page.drawRectangle({ x: 0, y: 842 - 96, width: W, height: 96, color: BLUE });
-  text(tenant.name, M, 842 - 52, 20, bold, rgb(1, 1, 1));
+  // Header: logo on white, document title on the right, brand colour strip underneath
+  try {
+    const logo = await pdf.embedPng(brandLogoBytes());
+    const logoH = 52;
+    page.drawImage(logo, { x: M, y: 842 - 28 - logoH, width: (logo.width / logo.height) * logoH, height: logoH });
+  } catch (e) {
+    // Never let the logo stop an invoice from being generated.
+    console.error("logo embed failed", e);
+    text(tenant.name, M, 842 - 62, 20, bold, BLUE);
+  }
+  right("INVOICE", R, 842 - 62, 24, bold, BLUE);
   const addr = [tenant.address, tenant.phone].filter(Boolean).join("  |  ");
-  if (addr) text(addr, M, 842 - 72, 8.5, regular, rgb(0.85, 0.9, 0.97));
-  right("INVOICE", R, 842 - 54, 24, bold, rgb(1, 1, 1));
+  if (addr) right(addr, R, 842 - 78, 8.5, regular, MUTED);
+  const third = (R - M) / 3;
+  [ORANGE, BLUE, GREEN].forEach((c, i) => page.drawRectangle({ x: M + i * third, y: 842 - 98, width: third, height: 3, color: c }));
 
   // Meta (right) and bill-to (left)
   let y = 842 - 130;

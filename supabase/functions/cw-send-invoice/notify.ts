@@ -180,11 +180,16 @@ export function bankLine(bank: Record<string, string | undefined>) {
   return [bank.bank, bank.account_title, bank.account_no].filter(Boolean).join(" · ");
 }
 
+/** Public copy of the transparent logo, served by the PWA on Vercel (public/brand-logo.png). */
+export const BRAND_LOGO_URL = "https://assortedcoworking-erp.vercel.app/brand-logo.png";
+
 export function emailShell(title: string, bodyHtml: string, footer = "Assorted Coworking · FF 27, Zarpar Arcade, D-12 Markaz, Islamabad · +92 321 852 6405") {
   return `<!doctype html><html><body style="margin:0;background:#f4f6fa;font-family:Inter,Arial,sans-serif;color:#0f1c3c">
   <div style="max-width:560px;margin:24px auto;background:#fff;border-radius:16px;overflow:hidden;border:1px solid #e6e9f0">
-    <div style="background:#1C4585;color:#fff;padding:20px 24px;font-size:18px;font-weight:700">${title}</div>
-    <div style="padding:24px;font-size:15px;line-height:1.55">${bodyHtml}</div>
+    <div style="padding:20px 24px 14px"><img src="${BRAND_LOGO_URL}" alt="Assorted Coworking" width="160" height="56" style="display:block;border:0;height:56px;width:160px"></div>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse"><tr><td height="4" style="background:#F36E2B;font-size:0;line-height:0">&nbsp;</td><td height="4" style="background:#184586;font-size:0;line-height:0">&nbsp;</td><td height="4" style="background:#75AF48;font-size:0;line-height:0">&nbsp;</td></tr></table>
+    <div style="padding:20px 24px 0;font-size:19px;font-weight:700;color:#184586">${title}</div>
+    <div style="padding:12px 24px 24px;font-size:15px;line-height:1.55">${bodyHtml}</div>
     <div style="padding:16px 24px;background:#f4f6fa;font-size:12px;color:#5b6475">${footer}</div>
   </div></body></html>`;
 }

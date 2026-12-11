@@ -13,6 +13,7 @@ import Money from "@/pages/Money";
 import More from "@/pages/More";
 import Messages from "@/pages/Messages";
 import Settings from "@/pages/Settings";
+import Quotations from "@/pages/Quotations";
 import { Button } from "@/components/ui/button";
 
 const queryClient = new QueryClient({ defaultOptions: { queries: { staleTime: 30_000, retry: 1 } } });
@@ -56,6 +57,7 @@ export default function App() {
                   <Route path="/more" element={<More />} />
                   <Route path="/more/messages" element={<Messages />} />
                   <Route path="/more/settings" element={<Settings />} />
+                  <Route path="/more/quotations" element={<Quotations />} />
                 </Route>
               </Route>
               <Route path="*" element={<Navigate to="/" replace />} />
